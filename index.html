@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Afterglow · ASCII Art</title>
+<style>
+html,body{margin:0;background:#020107;overflow:hidden}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;cursor:crosshair}
+video{position:fixed;inset:0;width:100%;height:100%;background:black;object-fit:contain;cursor:pointer}
+output{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#080912dc;color:#ecedff;font:14px monospace;padding:10px 16px;border-radius:12px;pointer-events:none}
+output:empty{display:none}
+#panel,#opener{position:fixed;top:12px;right:12px;color:#ecedff;font:12px/1.35 Menlo,Consolas,monospace;color-scheme:dark;accent-color:#b9bcff}
+#panel{width:292px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;background:#080912e8;border:1px solid #2b2d47;border-radius:12px;scrollbar-width:thin;scrollbar-color:#44476b transparent}
+#panel[hidden],#opener[hidden]{display:none}
+#panel button,#panel select,#opener{font:inherit;color:inherit;background:#1a1c30;border:1px solid #363956;border-radius:7px;padding:7px 9px;cursor:pointer}
+#panel button:hover,#panel select:hover,#opener:hover{background:#282b47}
+#panel button[aria-pressed=true]{background:#c9cbff;border-color:#c9cbff;color:#0b0c18}
+#panel :focus-visible,#opener:focus-visible{outline:2px solid #c9cbff;outline-offset:1px}
+#panel .head{position:sticky;top:0;z-index:1;padding:12px 14px;background:#0b0c18;border-bottom:1px solid #2b2d47}
+#panel .bar{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+#panel .bar strong{flex:1;font-size:13px}
+#panel .bar button{padding:4px 8px}
+#panel .head label{display:block;color:#a9acd0;margin-bottom:4px}
+#panel .head select{width:100%}
+#panel .head .switch{display:flex;color:inherit;margin:8px 0 4px}
+#panel .changing{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+#panel .naming{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:6px}
+#panel .naming input{min-width:0;font:inherit;color:inherit;background:#05060d;border:1px solid #363956;border-radius:7px;padding:7px 9px}
+#panel .naming input::placeholder{color:#8c90b8}
+#panel :disabled{opacity:.5;cursor:default}
+#panel .off :disabled{opacity:1}
+#panel .buttons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+#panel .buttons button{grid-column:span 2;padding:7px 2px}
+#panel .buttons button:nth-child(-n+2){grid-column:span 3}
+#panel summary{padding:10px 14px;cursor:pointer;font-weight:bold}
+#panel details+details{border-top:1px solid #20223a}
+#panel .rows{padding:0 14px 10px}
+#panel .switch{display:flex;align-items:center;justify-content:space-between;min-height:28px;margin-bottom:6px}
+#panel .switch input{width:17px;height:17px;margin:0;cursor:pointer}
+#panel .row{display:grid;grid-template-columns:1fr auto auto;align-items:center;margin-bottom:8px}
+#panel .row.off{opacity:.38}
+#panel .row button{border:0;background:none;padding:2px 6px}
+#panel .value{color:#a9acd0}
+#panel .value input{width:40px;font:inherit;color:#ecedff;text-align:right;background:none;border:0;border-bottom:1px solid #363956;padding:1px 2px;appearance:textfield;-moz-appearance:textfield}
+#panel .value input::-webkit-inner-spin-button{display:none}
+#panel input[type=range]{grid-column:1/-1;width:100%;height:20px;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;background:linear-gradient(#777ba8,#777ba8) center/1px 10px no-repeat,linear-gradient(90deg,#2b2d47 var(--from),#b9bcff var(--from) var(--to),#2b2d47 var(--to)) center/100% 3px no-repeat}
+#panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#ecedff;border:0}
+#panel .meter{margin:4px 0;color:#a9acd0}
+@media(max-width:600px){#panel{width:auto;left:12px;top:auto;bottom:12px;max-height:52dvh}#panel .head{position:static}}
+</style>
+<canvas aria-label="Live ASCII garden. Drag to orbit, scroll to zoom, click to send a wave, arrow keys to change scenes."></canvas>
+<input hidden id="photo" type="file" accept="image/*" multiple>
+<input hidden id="depth" type="file" accept="image/*">
+<video hidden muted playsinline></video>
+<output aria-live="polite"></output>
+<script src="aurora.js"></script>
+<script src="lettering.js"></script>
+<script src="lake-tree.js"></script>
+<script src="lake-tree-render.js"></script>
+<script src="forest.js"></script>
+<script src="forest-render.js"></script>
+<script src="space.js"></script>
+<script src="glyphs.js"></script>
+<script src="scenes.js"></script>
+<script src="photos.js"></script>
+<script src="controls.js"></script>
+<script src="live.js"></script>
+</html>
